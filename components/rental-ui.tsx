@@ -23,19 +23,19 @@ export function Brand({ dark = false }: { dark?: boolean }) {
     <Link
       href="/"
       className={`brand ${dark ? "brand-light" : ""}`}
-      aria-label="ID Rental, beranda"
+      aria-label="Rental Kendaraan, beranda"
     >
       <span className="logo-box">
         <Image
-          src={data.cms.logo || "/images/id-rental-logo.jpg"}
-          alt="Logo asli ID Rental Motor"
+          src={data.cms.logo || "/images/rental-logo.svg"}
+          alt="Logo Rental Kendaraan"
           width={54}
           height={54}
           unoptimized
         />
       </span>
       <span>
-        ID Rental<span className="brand-caption">RENTAL MOTOR ACEH</span>
+        Rental Kendaraan<span className="brand-caption">MOTOR & MOBIL</span>
       </span>
     </Link>
   )
@@ -181,8 +181,8 @@ export function ContactModal({
   const [notes, setNotes] = useState("")
   const message =
     mode === "car"
-      ? `Halo, Admin ID Rental.\n\nSaya melihat informasi layanan ID Rental melalui website dan ingin berkonsultasi mengenai sewa mobil.${name.trim() ? `\n\nNama: ${name.trim()}` : ""}${notes.trim() ? `\nRencana penggunaan: ${notes.trim()}` : ""}\n\nMohon informasi mengenai ketersediaan mobil, biaya, serta syarat dan ketentuan sewanya.\n\nTerima kasih.`
-      : `Halo, Admin ID Rental.\n\nSaya melihat layanan ID Rental melalui website dan ingin mendapatkan informasi mengenai sewa motor.${name.trim() ? `\n\nNama: ${name.trim()}` : ""}${notes.trim() ? `\nKebutuhan: ${notes.trim()}` : ""}\n\nMohon informasi mengenai ketersediaan, biaya, dan ketentuan sewa.\n\nTerima kasih.`
+      ? `Halo, Admin Rental Kendaraan.\n\nSaya melihat informasi layanan Rental Kendaraan melalui website dan ingin berkonsultasi mengenai sewa mobil.${name.trim() ? `\n\nNama: ${name.trim()}` : ""}${notes.trim() ? `\nRencana penggunaan: ${notes.trim()}` : ""}\n\nMohon informasi mengenai ketersediaan mobil, biaya, serta syarat dan ketentuan sewanya.\n\nTerima kasih.`
+      : `Halo, Admin Rental Kendaraan.\n\nSaya melihat layanan Rental Kendaraan melalui website dan ingin mendapatkan informasi mengenai sewa motor.${name.trim() ? `\n\nNama: ${name.trim()}` : ""}${notes.trim() ? `\nKebutuhan: ${notes.trim()}` : ""}\n\nMohon informasi mengenai ketersediaan, biaya, dan ketentuan sewa.\n\nTerima kasih.`
   return (
     <Modal
       title={
@@ -193,7 +193,7 @@ export function ContactModal({
       subtitle={
         mode === "car"
           ? "Layanan tambahan, sesuai syarat dan ketentuan melalui admin."
-          : "Admin ID Rental siap membantu kebutuhan sewa Anda."
+          : "Admin Rental Kendaraan siap membantu kebutuhan sewa Anda."
       }
       onClose={onClose}
     >
@@ -235,7 +235,7 @@ export function PublicHeader() {
       <div className="top-strip">
         <div className="container">
           <span>
-            <IconMapPin size={14} /> Banda Aceh · Aceh Besar · Sabang
+            <IconMapPin size={14} /> Cabang Pusat · Cabang Kota · Cabang Wisata
           </span>
           <span className="strip-right">Perjalanan & transportasi</span>
         </div>
@@ -291,21 +291,20 @@ export function PublicFooter() {
           <div>
             <Brand dark />
             <p>{data.cms.footerDescription}</p>
-            <a
-              className="social-link"
-              href={
-                safeUrl(data.cms.instagram) ||
-                "https://www.instagram.com/idrentalmotor/"
-              }
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <IconBrandInstagram size={18} /> @idrentalmotor{" "}
-              <IconArrowUpRight size={16} />
-            </a>
+            {safeUrl(data.cms.instagram) && (
+              <a
+                className="social-link"
+                href={safeUrl(data.cms.instagram)}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <IconBrandInstagram size={18} /> Instagram{" "}
+                <IconArrowUpRight size={16} />
+              </a>
+            )}
           </div>
           <div>
-            <h3>Jelajahi ID Rental</h3>
+            <h3>Jelajahi Rental Kendaraan</h3>
             <Link href="/">Beranda</Link>
             <Link href="/motor">Pilihan Motor</Link>
             <Link href="/#cara-sewa">Cara Sewa</Link>
@@ -333,7 +332,7 @@ export function PublicFooter() {
         </div>
         <div className="footer-bottom">
           <span>
-            © {new Date().getFullYear()} ID Rental. Semua hak dilindungi.
+            © {new Date().getFullYear()} Rental Kendaraan. Semua hak dilindungi.
           </span>
           <span>Prototype presentasi · Data armada & tarif simulasi</span>
           <Link href="/login">

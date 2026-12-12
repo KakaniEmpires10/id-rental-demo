@@ -12,19 +12,17 @@ import { mobileVehicles } from "./mobile-rental"
 
 export const PICKUP_OPTIONS = [
   { value: "Ambil di lokasi", fee: 0 },
-  { value: "Antar/jemput dalam Kota Banda Aceh", fee: 15000 },
-  { value: "Antar/jemput Aceh Besar", fee: 30000 },
-  { value: "Antar/jemput pelabuhan", fee: 25000 },
-  { value: "Antar/jemput bandara", fee: 40000 },
+  { value: "Antar/jemput dalam kota", fee: 0 },
+  { value: "Antar/jemput luar kota", fee: 0 },
+  { value: "Antar/jemput pelabuhan", fee: 0 },
+  { value: "Antar/jemput bandara", fee: 0 },
 ]
 export const RENTAL_TERMS = [
-  "Foto KTP dan SIM asli diperlukan. Titip e-KTP asli selama masa sewa sesuai informasi ID Rental.",
-  "Jasa antar/jemput: Rp15.000 dalam Kota Banda Aceh, Rp30.000 Aceh Besar, Rp25.000 pelabuhan, dan Rp40.000 bandara.",
-  "Harga sewa per jam Rp15.000, minimal 5 jam. Biaya lewat jam sewa Rp10.000–Rp15.000 per jam.",
-  "Tidak mengganti part original kendaraan dan menaati peraturan lalu lintas yang berlaku.",
-  "Mengganti kehilangan, kerusakan fungsi/fisik, dan kerusakan akibat kelalaian pemakaian sesuai ketentuan pada form manual.",
-  "Membayar tilang akibat kelalaian mengemudi. Kendaraan tidak boleh dipindahtangankan, digadai, dijual, atau dihibahkan kepada pihak lain.",
-  "Form manual mencantumkan batas area Banda Aceh dan Aceh Besar. Konfirmasikan rencana penggunaan di area lain dengan admin.",
+  "Ketersediaan kendaraan, tarif, dan ketentuan sewa dikonfirmasi bersama admin sebelum perjalanan.",
+  "Dokumen dan persyaratan pengambilan mengikuti ketentuan penyedia rental. Gunakan foto contoh untuk mencoba prototype.",
+  "Layanan antar/jemput, jangkauan, dan biayanya disepakati dengan admin.",
+  "Waktu pengambilan, pengembalian, serta biaya tambahan jika ada perlu dikonfirmasi sebelum sewa.",
+  "Periksa kondisi dan kelengkapan kendaraan saat serah-terima bersama admin.",
 ]
 export function initialTenantForm(data: DemoData): TenantForm {
   return {
@@ -35,7 +33,7 @@ export function initialTenantForm(data: DemoData): TenantForm {
     company: "",
     ktpAddress: "",
     currentAddress: "",
-    branchId: "banda-aceh",
+    branchId: "pusat",
     motorId: "",
     helmets: 0,
     start: data.demoStart,
@@ -77,8 +75,6 @@ export function validateTenantStep(
       return "Nomor HP/WhatsApp kedua belum valid."
     if (form.guarantorPhone.trim() && !normalizeWhatsapp(form.guarantorPhone))
       return "Nomor HP penjamin belum valid."
-    if (form.vehicleKind === "car" && !form.company.trim())
-      return "Cantumkan nama instansi untuk pengajuan sewa mobil."
   }
   if (step === 1) {
     const branch = data.branches.find((b) => b.id === form.branchId && b.active)
@@ -145,53 +141,34 @@ function templateDate(value: string) {
 }
 export function tenantWhatsappMessage(form: TenantForm, motorName: string) {
   const value = (text: string) => text.trim() || "—"
-  return `*꧁ID RENTAL MOTOR꧂*
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-FORMULIR DATA PENYEWA DI ISI LENGKAP
+  return `*RENTAL KENDARAAN*
+FORMULIR DATA PENYEWA
+
 *Nama* : ${value(form.name)}
 *NO HP/WA 1* : ${value(form.phone)}
 *NO HP/WA 2* : ${value(form.phone2)}
 *Pekerjaan* : ${value(form.profession)}
-*Nama Istansi* : ${value(form.company)}
+*Instansi (opsional)* : ${value(form.company)}
 *Alamat KTP* : ${value(form.ktpAddress)}
-*Alamat Sekarang* : ${value(form.currentAddress)}
+*Alamat sekarang* : ${value(form.currentAddress)}
 
-DATA MOTOR
-*Type Motor* : ${motorName}
-*Jumlah Helm* : ${form.helmets}
-*Tgl & Jam Mulai* : ${templateDate(form.start)}
-*Tgl & Jam Selesai* : ${templateDate(form.end)}
-*Jumlah Hari* : ${days(form.start, form.end)} H
-*Tujuan* : ${value(form.purpose)}
+DATA KENDARAAN
+*Kendaraan* : ${motorName}
+*Jumlah helm* : ${form.helmets}
+*Mulai sewa* : ${templateDate(form.start)}
+*Pengembalian* : ${templateDate(form.end)}
+*Durasi* : ${days(form.start, form.end)} hari
+*Keperluan* : ${value(form.purpose)}
 
 MEDIA SOSIAL
-*FB* : ${value(form.facebook)}
-*IG* : ${value(form.instagram)}
+*Facebook* : ${value(form.facebook)}
+*Instagram* : ${value(form.instagram)}
 *TikTok* : ${value(form.tiktok)}
 
-DOKUMEN WAJIB
-*Foto KTP & SIM ASLI* : ${form.ktp?.name || "—"}; ${form.sim?.name || "—"} (foto dikirim terpisah di WhatsApp)
-Not:
-Titip ektp asli selama sewa
+LAMPIRAN FORMULIR
+*Foto KTP & SIM* : ${form.ktp?.name || "—"}; ${form.sim?.name || "—"} (foto dikirim terpisah di WhatsApp)
 
-*NOT*
- *JASA ANTAR JEMPUT*
-~15K Dalam Kota Banda Aceh
-~30K Aceh Besar
-~25K Pelabuhan
-~40K Bandara
-
-*Harga Sewa Perjam 15K Minimal 5 Jam*
-
-Biaya Lewat Jam Sewa*
-Perjam 10K-15K
-..................
-ALAMAT :
-ID Rental Motor Banda Aceh
-https://g.co/kgs/8WGhZwH
-HP/WA:
-0853-7331-1711
-(JAM OPERASIONAL KAMI 08:00 -- 22:00)`
+Mohon konfirmasi ketersediaan, total biaya, dokumen yang diperlukan, serta syarat dan ketentuan sewa.`
 }
 export function bookingWhatsappMessage(
   form: TenantForm,
@@ -201,12 +178,12 @@ export function bookingWhatsappMessage(
 ) {
   const destination =
     form.delivery === "Ambil di lokasi"
-      ? `Saya akan datang langsung ke lokasi ID Rental ${branchName} dan melengkapi data serta persyaratan di sana. Mohon konfirmasi alamat dan jadwal sebelum saya datang.`
+      ? `Saya akan datang langsung ke lokasi Rental Kendaraan ${branchName} dan melengkapi data serta persyaratan di sana. Mohon konfirmasi alamat dan jadwal sebelum saya datang.`
       : `Saya mengajukan layanan antar ke: ${form.deliveryAddress}. Mohon konfirmasi jangkauan, biaya, dan jadwal pengantaran.`
   if (form.vehicleKind !== "car" && form.formMode !== "short") {
     return `${tenantWhatsappMessage(form, vehicleName)}\n\nPENGAMBILAN\nCabang: ${branchName}\nAlamat rental: ${address}\nMetode: ${form.delivery}\n${destination}\n\nMohon konfirmasi ketersediaan unit dan total biaya. Permintaan ini belum merupakan reservasi terkonfirmasi.`
   }
-  return `Halo, Admin ID Rental.\n\n${form.vehicleKind === "car" ? "Saya bermaksud mengajukan konsultasi sewa mobil atas nama instansi dengan rincian berikut:" : "Saya bermaksud memesan motor dan akan mengambilnya langsung di lokasi dengan rincian berikut:"}\n\nNama: ${form.name}\nNo. HP/WA: ${form.phone}${form.vehicleKind === "car" ? `\nInstansi: ${form.company}` : ""}\nKendaraan: ${vehicleName}\nCabang: ${branchName}\nAlamat rental: ${address}\nMulai sewa: ${templateDate(form.start)}\nPengembalian: ${templateDate(form.end)}\nDurasi: ${days(form.start, form.end)} hari${form.purpose ? `\nKeperluan: ${form.purpose}` : ""}\nMetode: ${form.delivery}\n\n${destination}\n\n${form.vehicleKind === "car" ? "Saya memahami layanan mobil hanya untuk instansi. Mohon konfirmasi ketersediaan, biaya, dokumen, serta syarat dan ketentuan sewanya." : "Mohon konfirmasi ketersediaan, total biaya, dan syarat sewa. Permintaan ini belum merupakan reservasi terkonfirmasi."}\n\nTerima kasih.`
+  return `Halo, Admin Rental Kendaraan.\n\n${form.vehicleKind === "car" ? "Saya bermaksud mengajukan konsultasi sewa mobil dengan rincian berikut:" : "Saya bermaksud memesan motor dan akan mengambilnya langsung di lokasi dengan rincian berikut:"}\n\nNama: ${form.name}\nNo. HP/WA: ${form.phone}${form.company.trim() ? `\nInstansi: ${form.company}` : ""}\nKendaraan: ${vehicleName}\nCabang: ${branchName}\nAlamat rental: ${address}\nMulai sewa: ${templateDate(form.start)}\nPengembalian: ${templateDate(form.end)}\nDurasi: ${days(form.start, form.end)} hari${form.purpose ? `\nKeperluan: ${form.purpose}` : ""}\nMetode: ${form.delivery}\n\n${destination}\n\n${form.vehicleKind === "car" ? "Mohon konfirmasi ketersediaan, biaya, dokumen, serta syarat dan ketentuan sewanya." : "Mohon konfirmasi ketersediaan, total biaya, dan syarat sewa. Permintaan ini belum merupakan reservasi terkonfirmasi."}\n\nTerima kasih.`
 }
 export function saveTenantForm(
   data: DemoData,

@@ -82,7 +82,7 @@ const descriptions: Record<string, string> = {
     "Formulir aplikasi, dokumen, dan template WhatsApp dari satu kali pengisian.",
   maintenance: "Pantau perawatan dan kesiapan armada.",
   customers: "Kelola kontak pelanggan dan lihat riwayat sewanya.",
-  landing: "Sesuaikan identitas dan pesan utama website ID Rental.",
+  landing: "Sesuaikan identitas dan pesan utama website Rental Kendaraan.",
   stats: "Perbarui label dan angka bisnis yang telah dikonfirmasi.",
   faq: "Bantu pelanggan memahami alur sewa dan konfirmasi admin.",
   contact: "Atur nomor WhatsApp dan kontak yang digunakan website.",
@@ -272,20 +272,20 @@ function Dashboard({ branch }: { branch: string }) {
         <div>
           <h3>Coba alur presentasi</h3>
           <p>
-            Cari motor di Banda Aceh untuk {dateTime(data.demoStart)} hingga{" "}
+            Cari motor di Cabang Pusat untuk {dateTime(data.demoStart)} hingga{" "}
             {dateTime(data.demoEnd)}. NMAX dan Fazzio muncul; unit di bengkel
             dan jadwal bentrok tidak muncul.
           </p>
           <div>
             <Link
               className="btn btn-primary btn-small"
-              href={`/motor?${new URLSearchParams({ branch: "banda-aceh", start: data.demoStart, end: data.demoEnd, type: "" })}`}
+              href={`/motor?${new URLSearchParams({ branch: "pusat", start: data.demoStart, end: data.demoEnd, type: "" })}`}
             >
               Coba pencarian <IconArrowUpRight size={16} />
             </Link>
             <Link
               className="btn btn-outline btn-small"
-              href={`/motor?${new URLSearchParams({ branch: "banda-aceh", start: data.demoStart, end: data.demoEnd, type: "Sport" })}`}
+              href={`/motor?${new URLSearchParams({ branch: "pusat", start: data.demoStart, end: data.demoEnd, type: "Sport" })}`}
             >
               Coba hasil kosong <IconArrowUpRight size={16} />
             </Link>
@@ -783,7 +783,7 @@ export function AdminPage() {
           <div className="admin-user">
             <span>AD</span>
             <div>
-              <strong>Admin ID Rental</strong>
+              <strong>Admin Rental Kendaraan</strong>
               <small>Akun presentasi</small>
             </div>
             <span className="online-dot" />
@@ -808,7 +808,7 @@ export function AdminPage() {
               <IconMenu2 size={21} />
             </button>
             <span>
-              ID Rental <span className="breadcrumb-slash">/</span>{" "}
+              Rental Kendaraan <span className="breadcrumb-slash">/</span>{" "}
               <strong>{title}</strong>
             </span>
           </div>
@@ -932,7 +932,7 @@ export function AdminPage() {
         >
           <ol className="guide-list">
             <li>
-              <strong>Pencarian motor.</strong> Gunakan cabang Banda Aceh,{" "}
+              <strong>Pencarian motor.</strong> Gunakan cabang Cabang Pusat,{" "}
               {dateTime(data.demoStart)}–{dateTime(data.demoEnd)}. NMAX dan
               Fazzio tersedia pada simulasi awal.
             </li>
@@ -955,15 +955,15 @@ export function AdminPage() {
               ubah judul landing page, simpan, lalu lihat website.
             </li>
             <li>
-              <strong>Kontak.</strong> Nomor utama mengikuti bio Instagram:
-              085373311711. Atur melalui Kontak & WhatsApp atau Cabang.
-              Kosongkan keduanya untuk mencoba salin pesan.
+              <strong>Kontak.</strong> Isi nomor bisnis melalui Kontak &
+              WhatsApp atau Cabang. Nomor kosong menampilkan pratinjau dan salin
+              pesan.
             </li>
           </ol>
           <p className="notice">
-            Area layanan mengikuti profil Instagram; lokasi cabang, armada,
-            tarif, pelanggan, dan jadwal merupakan data demo. Penginapan belum
-            dimasukkan. Mobil hanya melalui konsultasi.
+            Lokasi cabang, armada, tarif, pelanggan, dan jadwal merupakan data
+            demo yang dapat disesuaikan. Pengajuan mobil melalui konsultasi
+            admin.
           </p>
         </Modal>
       )}

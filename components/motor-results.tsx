@@ -69,7 +69,7 @@ function BookingModal({
       title={
         preview ? "Pilihan Anda siap dikonfirmasi" : "Ajukan pemesanan motor"
       }
-      subtitle="Konfirmasi ketersediaan dan biaya bersama admin ID Rental."
+      subtitle="Konfirmasi ketersediaan dan biaya bersama admin Rental Kendaraan."
       onClose={onClose}
     >
       <div className="booking-summary">

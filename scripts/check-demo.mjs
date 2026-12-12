@@ -26,7 +26,7 @@ const { saveEntity } = load("lib/demo-actions.ts", { "./rental": rental })
 const data = rental.createDemoData(new Date("2026-11-23T12:00:00"))
 const available = data.motors.filter(
   (m) =>
-    m.branchId === "banda-aceh" &&
+    m.branchId === "pusat" &&
     rental.isAvailable(m, data.rentals, data.demoStart, data.demoEnd)
 )
 assert.deepEqual(
@@ -46,8 +46,8 @@ assert.equal(
 )
 assert.equal(rental.validPeriod(data.demoStart, data.demoStart), false)
 assert.equal(rental.days("2026-11-24T09:00", "2026-11-25T10:00"), 2)
-assert.equal(rental.normalizeWhatsapp("0853 7331-1711"), "6285373311711")
-assert.equal(rental.normalizeWhatsapp("+62 853 7331 1711"), "6285373311711")
+assert.equal(rental.normalizeWhatsapp("0812 0000-0000"), "6281200000000")
+assert.equal(rental.normalizeWhatsapp("+62 812 0000 0000"), "6281200000000")
 assert.equal(rental.normalizeWhatsapp("not-configured"), "")
 assert.equal(rental.safeUrl("javascript:alert(1)"), "")
 const values = {
@@ -141,7 +141,7 @@ const message = rental.whatsappMessage(
   "",
   data.motors[0],
   data.branches[0],
-  { branch: "banda-aceh", start: data.demoStart, end: data.demoEnd, type: "" }
+  { branch: "pusat", start: data.demoStart, end: data.demoEnd, type: "" }
 )
 assert.ok(
   message.includes("Nama: Alim") &&

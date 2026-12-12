@@ -87,7 +87,7 @@ export function LandingPage() {
                   <div className="hero-service">
                     <IconMapPin size={17} />
                     <span>
-                      Banda Aceh <i /> Aceh Besar <i /> Sabang
+                      Cabang Pusat <i /> Cabang Kota <i /> Cabang Wisata
                     </span>
                   </div>
                 </div>
@@ -102,7 +102,7 @@ export function LandingPage() {
                     </span>
                     <div>
                       <small>Mulai perjalanan</small>
-                      <strong>Banda Aceh</strong>
+                      <strong>Cabang Pusat</strong>
                     </div>
                   </div>
                   <div className="hero-destination destination-two">
@@ -116,7 +116,7 @@ export function LandingPage() {
                   <div className="hero-motor">
                     <Image
                       src="/images/nmax.png"
-                      alt="Ilustrasi Yamaha NMAX untuk layanan rental motor ID Rental"
+                      alt="Ilustrasi Yamaha NMAX untuk layanan rental motor Rental Kendaraan"
                       width={660}
                       height={530}
                       unoptimized
@@ -135,7 +135,7 @@ export function LandingPage() {
             </div>
             <section className="stats-section container">
               <div className="stats-intro">
-                <span className="eyebrow">KENALI ID RENTAL</span>
+                <span className="eyebrow">KENALI RENTAL KENDARAAN</span>
                 <p>
                   Teman perjalanan
                   <br />
@@ -208,7 +208,7 @@ export function LandingPage() {
                 <SectionHeading
                   eyebrow="DEKAT DENGAN TUJUAN ANDA"
                   title="Pilih lokasi pengambilan."
-                  description="Area layanan sesuai profil ID Rental. Detail lokasi berikut masih berupa data demo."
+                  description="Pilih cabang yang sesuai perjalanan Anda. Lokasi berikut merupakan data demo yang dapat disesuaikan."
                 />
                 <div className="branch-grid">
                   {data.branches
@@ -310,7 +310,7 @@ export function LandingPage() {
                   <span className="eyebrow">
                     SETIAP PERJALANAN PUNYA CERITA
                   </span>
-                  <h2>Mulai cerita Anda bersama ID Rental.</h2>
+                  <h2>Mulai cerita Anda bersama Rental Kendaraan.</h2>
                   <p>
                     Pilih motor Anda. Kami bantu konfirmasikan langkah
                     berikutnya.

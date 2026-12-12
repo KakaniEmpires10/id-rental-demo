@@ -138,8 +138,8 @@ export interface SearchFilters {
   end: string
   type: string
 }
-export const DEMO_EMAIL = "admin@idrental.demo"
-export const DEMO_PASSWORD = "DemoID123!"
+export const DEMO_EMAIL = "admin@rental.demo"
+export const DEMO_PASSWORD = "DemoRental123!"
 export const rupiah = (value: number) =>
   new Intl.NumberFormat("id-ID", {
     style: "currency",
@@ -248,7 +248,7 @@ export function whatsappMessage(
   branch: Branch,
   filters: SearchFilters
 ) {
-  return `Halo, Admin ID Rental.\n\nSaya melihat layanan ID Rental melalui website dan bermaksud mengajukan pemesanan motor dengan rincian berikut:\n\nNama: ${name.trim()}\nMotor: ${motor.brand} ${motor.model}\nCabang pengambilan: ${branch.name}\nAlamat pengambilan: ${branch.address || "Akan dikonfirmasi admin"}\nMulai sewa: ${dateTime(filters.start)}\nPengembalian: ${dateTime(filters.end)}\nDurasi: ${days(filters.start, filters.end)} hari (pembulatan per 24 jam)${notes.trim() ? `\nCatatan: ${notes.trim()}` : ""}\n\nSaya berencana mengambil motor langsung di lokasi dan melengkapi data serta persyaratan sewa di sana.\n\nMohon konfirmasi ketersediaan unit, total biaya, serta syarat dan ketentuan sewanya.\n\nTerima kasih.`
+  return `Halo, Admin Rental Kendaraan.\n\nSaya melihat layanan Rental Kendaraan melalui website dan bermaksud mengajukan pemesanan motor dengan rincian berikut:\n\nNama: ${name.trim()}\nMotor: ${motor.brand} ${motor.model}\nCabang pengambilan: ${branch.name}\nAlamat pengambilan: ${branch.address || "Akan dikonfirmasi admin"}\nMulai sewa: ${dateTime(filters.start)}\nPengembalian: ${dateTime(filters.end)}\nDurasi: ${days(filters.start, filters.end)} hari (pembulatan per 24 jam)${notes.trim() ? `\nCatatan: ${notes.trim()}` : ""}\n\nSaya berencana mengambil motor langsung di lokasi dan melengkapi data serta persyaratan sewa di sana.\n\nMohon konfirmasi ketersediaan unit, total biaya, serta syarat dan ketentuan sewanya.\n\nTerima kasih.`
 }
 export function createDemoData(now = new Date()): DemoData {
   const at = (offset: number, hour = 9) => {
@@ -259,17 +259,8 @@ export function createDemoData(now = new Date()): DemoData {
   }
   const branches: Branch[] = [
     {
-      id: "banda-aceh",
-      name: "Banda Aceh",
-      address: "Alamat lokasi pengambilan akan dikonfirmasi admin (demo).",
-      hours: "Jam operasional akan dikonfirmasi",
-      whatsapp: "085373311711",
-      mapUrl: "",
-      active: true,
-    },
-    {
-      id: "aceh-besar",
-      name: "Aceh Besar",
+      id: "pusat",
+      name: "Cabang Pusat",
       address: "Alamat lokasi pengambilan akan dikonfirmasi admin (demo).",
       hours: "Jam operasional akan dikonfirmasi",
       whatsapp: "",
@@ -277,8 +268,17 @@ export function createDemoData(now = new Date()): DemoData {
       active: true,
     },
     {
-      id: "sabang",
-      name: "Sabang",
+      id: "kota",
+      name: "Cabang Kota",
+      address: "Alamat lokasi pengambilan akan dikonfirmasi admin (demo).",
+      hours: "Jam operasional akan dikonfirmasi",
+      whatsapp: "",
+      mapUrl: "",
+      active: true,
+    },
+    {
+      id: "wisata",
+      name: "Cabang Wisata",
       address: "Alamat lokasi pengambilan akan dikonfirmasi admin (demo).",
       hours: "Jam operasional akan dikonfirmasi",
       whatsapp: "",
@@ -309,7 +309,7 @@ export function createDemoData(now = new Date()): DemoData {
     year: "2025",
     cc: model.includes("Gear") || model.includes("Fazzio") ? "125" : "155",
     notes:
-      "Unit dan tarif contoh untuk demonstrasi, bukan inventori aktual ID Rental.",
+      "Unit dan tarif contoh untuk demonstrasi, bukan inventori aktual Rental Kendaraan.",
   })
   return {
     version: 1,
@@ -318,22 +318,14 @@ export function createDemoData(now = new Date()): DemoData {
     branches,
     submissions: [],
     motors: [
-      unit("1", "NMAX", "Matic", "banda-aceh", 150000, "nmax"),
-      unit("2", "Fazzio", "Matic", "banda-aceh", 100000, "fazzio"),
-      unit(
-        "3",
-        "Gear 125",
-        "Matic",
-        "banda-aceh",
-        80000,
-        "gear",
-        "Dalam perawatan"
-      ),
-      unit("4", "XSR 155", "Sport", "banda-aceh", 175000, "xsr"),
-      unit("5", "Fazzio", "Matic", "sabang", 110000, "fazzio"),
-      unit("6", "Gear 125", "Matic", "aceh-besar", 80000, "gear"),
-      unit("7", "XSR 155", "Manual", "aceh-besar", 150000, "xsr", "Nonaktif"),
-      unit("8", "NMAX", "Matic", "banda-aceh", 150000, "nmax"),
+      unit("1", "NMAX", "Matic", "pusat", 150000, "nmax"),
+      unit("2", "Fazzio", "Matic", "pusat", 100000, "fazzio"),
+      unit("3", "Gear 125", "Matic", "pusat", 80000, "gear", "Dalam perawatan"),
+      unit("4", "XSR 155", "Sport", "pusat", 175000, "xsr"),
+      unit("5", "Fazzio", "Matic", "wisata", 110000, "fazzio"),
+      unit("6", "Gear 125", "Matic", "kota", 80000, "gear"),
+      unit("7", "XSR 155", "Manual", "kota", 150000, "xsr", "Nonaktif"),
+      unit("8", "NMAX", "Matic", "pusat", 150000, "nmax"),
     ],
     customers: [
       {
@@ -359,7 +351,7 @@ export function createDemoData(now = new Date()): DemoData {
         code: "SWA-001",
         customerId: "c1",
         motorId: "4",
-        branchId: "banda-aceh",
+        branchId: "pusat",
         start: at(1),
         end: at(4),
         status: "Dipesan",
@@ -371,7 +363,7 @@ export function createDemoData(now = new Date()): DemoData {
         code: "SWA-002",
         customerId: "c2",
         motorId: "8",
-        branchId: "banda-aceh",
+        branchId: "pusat",
         start: at(-1),
         end: at(2, 17),
         status: "Aktif",
@@ -383,7 +375,7 @@ export function createDemoData(now = new Date()): DemoData {
         code: "SWA-003",
         customerId: "c1",
         motorId: "2",
-        branchId: "banda-aceh",
+        branchId: "pusat",
         start: at(1),
         end: at(3),
         status: "Dibatalkan",
@@ -404,16 +396,16 @@ export function createDemoData(now = new Date()): DemoData {
       },
     ],
     cms: {
-      heroTitle: "Sewa motor, lebih leluasa di perjalanan.",
+      heroTitle: "Sewa kendaraan, lebih leluasa di perjalanan.",
       heroDescription:
-        "Temukan motor untuk aktivitas harian dan perjalanan Anda bersama ID Rental. Pilih lokasi dan tanggal sewa, lalu konfirmasikan pilihan Anda dengan admin.",
-      logo: "/images/id-rental-logo.jpg",
+        "Temukan motor atau mobil untuk aktivitas harian dan perjalanan Anda. Pilih lokasi dan jadwal, lalu konfirmasikan kebutuhan sewa dengan admin.",
+      logo: "/images/rental-logo.svg",
       footerDescription:
-        "ID Rental menyediakan layanan sewa motor untuk kebutuhan perjalanan Anda. Layanan mobil tersedia dengan syarat dan ketentuan tertentu melalui konfirmasi admin.",
-      contact: "Banda Aceh, Aceh Besar & Sabang",
-      whatsapp: "085373311711",
+        "Prototype layanan sewa motor dan mobil untuk kebutuhan perjalanan Anda. Pilih kendaraan dan konfirmasikan ketersediaan, biaya, serta ketentuan sewa bersama admin.",
+      contact: "Informasi kontak dan lokasi dapat diatur melalui CMS.",
+      whatsapp: "",
       email: "",
-      instagram: "https://www.instagram.com/idrentalmotor/",
+      instagram: "",
       stats: [
         { label: "Motor dalam armada", value: "—" },
         { label: "Pelanggan dilayani", value: "—" },
@@ -422,7 +414,7 @@ export function createDemoData(now = new Date()): DemoData {
       carEnabled: true,
       carTitle: "Butuh mobil untuk perjalanan Anda?",
       carDescription:
-        "ID Rental juga melayani kebutuhan sewa mobil dengan syarat dan ketentuan tertentu. Hubungi admin untuk membahas kebutuhan, ketersediaan, dan ketentuan sewanya.",
+        "Jelajahi pilihan mobil di aplikasi demo atau hubungi admin untuk membahas kebutuhan perjalanan, ketersediaan, biaya, dan ketentuan sewa.",
       faqs: [
         {
           question: "Bagaimana cara memesan motor?",
@@ -432,7 +424,7 @@ export function createDemoData(now = new Date()): DemoData {
         {
           question: "Bagaimana memastikan ketersediaan motor?",
           answer:
-            "Hasil pencarian menunjukkan ketersediaan berdasarkan data simulasi. Ketersediaan unit yang sebenarnya perlu dikonfirmasi bersama admin ID Rental.",
+            "Hasil pencarian menunjukkan ketersediaan berdasarkan data simulasi. Ketersediaan unit yang sebenarnya perlu dikonfirmasi bersama admin Rental Kendaraan.",
         },
         {
           question: "Bagaimana mengetahui harga dan ketentuan sewa?",
@@ -445,7 +437,7 @@ export function createDemoData(now = new Date()): DemoData {
             "Lokasi pengambilan dan pengembalian disepakati bersama admin. Pilih area layanan Anda, lalu konfirmasikan alamat serta waktunya sebelum datang.",
         },
         {
-          question: "Apakah ID Rental menyediakan mobil?",
+          question: "Apakah Rental Kendaraan menyediakan mobil?",
           answer:
             "Layanan sewa mobil tersedia sebagai layanan tambahan dengan syarat dan ketentuan tertentu. Silakan berkonsultasi dengan admin mengenai kebutuhan Anda.",
         },

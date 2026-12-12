@@ -16,7 +16,9 @@ const errors = []
 page.on("pageerror", (error) => errors.push(error.message))
 await fs.mkdir(".qa", { recursive: true })
 const readData = () =>
-  page.evaluate(() => JSON.parse(localStorage.getItem("id-rental-demo-v1")))
+  page.evaluate(() =>
+    JSON.parse(localStorage.getItem("vehicle-rental-demo-v1"))
+  )
 const assertNoOverflow = async () =>
   assert.ok(
     await page.evaluate(
@@ -26,12 +28,21 @@ const assertNoOverflow = async () =>
   )
 try {
   await page.goto(base)
-  await page.getByRole("heading", { name: /Sewa motor,/ }).waitFor()
+  await page.getByRole("heading", { name: /Sewa kendaraan,/ }).waitFor()
+  const fixture = await readData()
+  assert.equal(fixture.cms.whatsapp, "")
+  fixture.cms.whatsapp = "081200000000" // Test-only contact; no message is sent.
+  await page.evaluate(
+    (d) => localStorage.setItem("vehicle-rental-demo-v1", JSON.stringify(d)),
+    fixture
+  )
+  await page.reload()
+  await page.getByRole("heading", { name: /Sewa kendaraan,/ }).waitFor()
   await page.screenshot({ path: ".qa/landing-desktop.png", fullPage: true })
   await assertNoOverflow()
   await page
     .getByLabel("Lokasi pengambilan", { exact: true })
-    .selectOption("banda-aceh")
+    .selectOption("pusat")
   await page.getByRole("button", { name: "Cari Motor Tersedia" }).click()
   await page.waitForURL(/\/motor\?/)
   await page.getByText("2 motor", { exact: true }).waitFor()
@@ -55,7 +66,7 @@ try {
   await page.getByRole("button", { name: "Lihat Pratinjau Pesan" }).click()
   const link = page.getByRole("link", { name: /Lanjutkan ke WhatsApp/ })
   const href = await link.getAttribute("href")
-  assert.ok(href.startsWith("https://wa.me/6285373311711?text="))
+  assert.ok(href.startsWith("https://wa.me/6281200000000?text="))
   assert.ok(decodeURIComponent(href).includes("Nama: Alim Demo"))
   assert.ok(!decodeURIComponent(href).includes("Catatan:"))
   const beforeWa = (await readData()).rentals.length
@@ -100,7 +111,7 @@ try {
   let data = await readData()
   const addedMotor = data.motors.find((m) => m.model === "Fazzio Presentasi")
   const q = new URLSearchParams({
-    branch: "banda-aceh",
+    branch: "pusat",
     start: data.demoStart,
     end: data.demoEnd,
     type: "",
@@ -142,12 +153,12 @@ try {
   await page.goto(`${base}/admin?tab=landing`)
   await page
     .getByLabel("Judul hero", { exact: false })
-    .fill("Perjalanan Anda dimulai bersama ID Rental.")
+    .fill("Perjalanan Anda dimulai bersama Rental Kendaraan.")
   await page.getByRole("button", { name: "Simpan Perubahan" }).click()
   await page.goto(base)
   await page
     .getByRole("heading", {
-      name: "Perjalanan Anda dimulai bersama ID Rental.",
+      name: "Perjalanan Anda dimulai bersama Rental Kendaraan.",
     })
     .waitFor()
   await page.getByRole("button", { name: "Konsultasikan Sewa Mobil" }).click()
@@ -164,7 +175,7 @@ try {
   data.cms.whatsapp = ""
   data.branches = data.branches.map((b) => ({ ...b, whatsapp: "" }))
   await page.evaluate(
-    (d) => localStorage.setItem("id-rental-demo-v1", JSON.stringify(d)),
+    (d) => localStorage.setItem("vehicle-rental-demo-v1", JSON.stringify(d)),
     data
   )
   await page.goto(`${base}/motor?${q}`)
@@ -190,7 +201,7 @@ try {
     .click()
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto(base)
-  await page.getByRole("heading", { name: /Sewa motor,/ }).waitFor()
+  await page.getByRole("heading", { name: /Sewa kendaraan,/ }).waitFor()
   await assertNoOverflow()
   assert.ok(
     await page.evaluate(
@@ -212,7 +223,7 @@ try {
   await assertNoOverflow()
   data = await readData()
   await page.goto(
-    `${base}/motor?${new URLSearchParams({ branch: "banda-aceh", start: data.demoStart, end: data.demoEnd, type: "" })}`
+    `${base}/motor?${new URLSearchParams({ branch: "pusat", start: data.demoStart, end: data.demoEnd, type: "" })}`
   )
   await page.getByText("2 motor", { exact: true }).waitFor()
   await assertNoOverflow()
@@ -231,7 +242,7 @@ try {
   for (const width of [320, 768, 1024]) {
     await page.setViewportSize({ width, height: 900 })
     await page.goto(base)
-    await page.getByRole("heading", { name: /Sewa motor,/ }).waitFor()
+    await page.getByRole("heading", { name: /Sewa kendaraan,/ }).waitFor()
     await assertNoOverflow()
     assert.ok(
       await page.evaluate(

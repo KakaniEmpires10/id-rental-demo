@@ -75,11 +75,9 @@ assert.equal(
   true,
   "Form submission is not a confirmed reservation"
 )
-assert.ok(saved.submission.message.startsWith("*꧁ID RENTAL MOTOR꧂*"))
+assert.ok(saved.submission.message.startsWith("*RENTAL KENDARAAN*"))
 assert.ok(saved.submission.message.includes("*Nama* : Pelanggan Uji"))
-assert.ok(
-  saved.submission.message.includes("JAM OPERASIONAL KAMI 08:00 -- 22:00")
-)
+assert.ok(!saved.submission.message.includes("JAM OPERASIONAL KAMI"))
 assert.ok(
   saved.submission.message.includes("foto dikirim terpisah di WhatsApp")
 )
@@ -168,7 +166,7 @@ const delivery = tenant.saveTenantForm(
 )
 assert.equal(typeof delivery, "object")
 assert.ok(delivery.submission.message.includes("Alamat tujuan uji"))
-assert.ok(delivery.submission.message.startsWith("*꧁ID RENTAL MOTOR꧂*"))
+assert.ok(delivery.submission.message.startsWith("*RENTAL KENDARAAN*"))
 const car = {
   ...short,
   vehicleKind: "car",
@@ -179,7 +177,7 @@ const car = {
 }
 assert.equal(
   typeof tenant.saveTenantForm(data, { ...car, company: "" }, "no-company"),
-  "string"
+  "object"
 )
 assert.equal(
   typeof tenant.saveTenantForm(
@@ -211,5 +209,5 @@ assert.equal(
   0
 )
 console.log(
-  "PASS: availability/filtering, short pickup, required delivery fields/documents, institutional car consultation, WhatsApp messages, pending submissions, and reservation validation."
+  "PASS: availability/filtering, short pickup, required delivery fields/documents, general car consultation, WhatsApp messages, pending submissions, and reservation validation."
 )

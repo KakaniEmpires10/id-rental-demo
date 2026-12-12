@@ -37,7 +37,7 @@ export function LoginPage() {
     }
     setLoading(true)
     login()
-    notify("Selamat datang di dashboard ID Rental.")
+    notify("Selamat datang di dashboard Rental Kendaraan.")
     router.replace("/admin")
   }
   return (
@@ -45,7 +45,7 @@ export function LoginPage() {
       <section className="login-visual">
         <Brand dark />
         <div>
-          <span className="eyebrow">RUANG KERJA ID RENTAL</span>
+          <span className="eyebrow">RUANG KERJA RENTAL KENDARAAN</span>
           <h1>
             Kelola armada.
             <br />
@@ -67,7 +67,7 @@ export function LoginPage() {
           />
         </div>
         <span className="login-location">
-          <IconMapPin size={17} /> Banda Aceh · Aceh Besar · Sabang
+          <IconMapPin size={17} /> Cabang Pusat · Cabang Kota · Cabang Wisata
         </span>
       </section>
       <section className="login-form-side">
@@ -82,7 +82,7 @@ export function LoginPage() {
             <IconShieldLock size={27} />
           </span>
           <h2>Selamat datang kembali.</h2>
-          <p>Masuk untuk mencoba ruang admin ID Rental.</p>
+          <p>Masuk untuk mencoba ruang admin Rental Kendaraan.</p>
           {!ready ? (
             <LoadingView />
           ) : (

@@ -30,7 +30,7 @@ export function CmsEditor({ tab }: { tab: CmsTab }) {
       },
       {
         key: "logo",
-        label: "Logo asli ID Rental",
+        label: "Logo aplikasi",
         type: "image",
         full: true,
         hint: "Gambar ditampilkan utuh, dalam wadah berlatar gelap.",
@@ -47,7 +47,7 @@ export function CmsEditor({ tab }: { tab: CmsTab }) {
       {
         key: "whatsapp",
         label: "Nomor WhatsApp utama",
-        hint: "Nomor publik Instagram: 085373311711. Format 08… dinormalisasi menjadi 628….",
+        hint: "Isi nomor WhatsApp bisnis Anda. Format 08… dinormalisasi menjadi 628…. Kosongkan untuk mencoba pratinjau dan salin pesan.",
       },
       { key: "email", label: "Email (opsional)", type: "email" },
       { key: "instagram", label: "URL Instagram", type: "url", full: true },

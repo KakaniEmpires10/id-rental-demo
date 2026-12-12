@@ -55,7 +55,7 @@ export function LocationCard({
     <div className="app-location-card">
       <IconMapPin size={19} />
       <div>
-        <strong>ID Rental · {branch.name}</strong>
+        <strong>Rental Kendaraan · {branch.name}</strong>
         <p>{branch.address}</p>
         <small>{branch.hours}</small>
         {map ? (
@@ -178,7 +178,7 @@ export function exampleDocument(label: string): TenantDocument {
   ctx.font = "20px sans-serif"
   ctx.fillText(`Simulasi lampiran ${label}`, 45, 165)
   ctx.fillText("Tanpa identitas pribadi", 45, 210)
-  ctx.fillText("Hanya untuk presentasi ID Rental", 45, 255)
+  ctx.fillText("Hanya untuk presentasi Rental Kendaraan", 45, 255)
   return {
     name: `${label.toLowerCase()}-contoh.jpg`,
     dataUrl: canvas.toDataURL("image/jpeg", 0.7),

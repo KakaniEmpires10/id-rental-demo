@@ -28,7 +28,7 @@ interface Context {
   submitTenantForm: (form: TenantForm, id: string) => TenantSubmission | string
 }
 const RentalContext = createContext<Context | null>(null)
-const STORAGE_KEY = "id-rental-demo-v1"
+const STORAGE_KEY = "vehicle-rental-demo-v1"
 export function RentalProvider({ children }: { children: ReactNode }) {
   const [data, setData] = useState(() => createDemoData())
   const [ready, setReady] = useState(false)
@@ -50,7 +50,9 @@ export function RentalProvider({ children }: { children: ReactNode }) {
               ? stored.submissions
               : [],
           })
-        setAuthenticated(sessionStorage.getItem("id-rental-admin") === "demo")
+        setAuthenticated(
+          sessionStorage.getItem("vehicle-rental-admin") === "demo"
+        )
       } catch {
         /* The in-memory demo remains usable if storage is unavailable. */
       }
@@ -75,13 +77,13 @@ export function RentalProvider({ children }: { children: ReactNode }) {
   const login = () => {
     setAuthenticated(true)
     try {
-      sessionStorage.setItem("id-rental-admin", "demo")
+      sessionStorage.setItem("vehicle-rental-admin", "demo")
     } catch {}
   }
   const logout = () => {
     setAuthenticated(false)
     try {
-      sessionStorage.removeItem("id-rental-admin")
+      sessionStorage.removeItem("vehicle-rental-admin")
     } catch {}
   }
   return (

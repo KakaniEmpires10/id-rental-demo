@@ -281,6 +281,12 @@ label small {
   line-height: 1.15;
   white-space: nowrap;
 }
+@media (max-width: 360px) {
+  .public-header .nav-wrap .brand {
+    font-size: 16px;
+    gap: 8px;
+  }
+}
 .logo-box {
   width: 52px;
   height: 52px;

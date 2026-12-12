@@ -15,7 +15,9 @@ page.on("pageerror", (e) => errors.push(e.message))
 const app = page.locator(".app-viewport")
 const nav = page.getByRole("navigation", { name: "Navigasi aplikasi" })
 const data = () =>
-  page.evaluate(() => JSON.parse(localStorage.getItem("id-rental-demo-v1")))
+  page.evaluate(() =>
+    JSON.parse(localStorage.getItem("vehicle-rental-demo-v1"))
+  )
 const click = (name) => app.getByRole("button", { name, exact: true }).click()
 const noOverflow = async () => {
   assert.ok(
@@ -39,6 +41,15 @@ async function save() {
 try {
   await fs.mkdir(".qa", { recursive: true })
   await page.goto(base)
+  await page.getByRole("heading", { name: /Sewa kendaraan,/ }).waitFor()
+  const fixture = await data()
+  assert.equal(fixture.cms.whatsapp, "")
+  fixture.cms.whatsapp = "081200000000" // Test-only contact; no message is sent.
+  await page.evaluate(
+    (d) => localStorage.setItem("vehicle-rental-demo-v1", JSON.stringify(d)),
+    fixture
+  )
+  await page.reload()
   await page
     .getByRole("navigation", { name: "Navigasi utama" })
     .getByRole("link", { name: "Aplikasi Mobile" })
@@ -53,7 +64,7 @@ try {
       .evaluate((e) => e.classList.contains("iphone"))
   )
   await page.getByRole("button", { name: "Android", exact: true }).click()
-  await app.getByLabel(/Cabang pengambilan/).selectOption("banda-aceh")
+  await app.getByLabel(/Cabang pengambilan/).selectOption("pusat")
   await app.getByLabel(/Pengembalian/).fill((await data()).demoStart)
   await click("Cari Kendaraan")
   await app
@@ -63,7 +74,7 @@ try {
   await app.getByLabel(/Pengembalian/).fill((await data()).demoEnd)
   await click("Cari Kendaraan")
   await page.waitForURL(/view=list/)
-  assert.equal(new URL(page.url()).searchParams.get("branch"), "banda-aceh")
+  assert.equal(new URL(page.url()).searchParams.get("branch"), "pusat")
   assert.equal(
     new URL(page.url()).searchParams.get("start"),
     (await data()).demoStart
@@ -78,7 +89,7 @@ try {
   await click("Reset Filter")
   await app
     .getByLabel("Cabang pengambilan", { exact: false })
-    .selectOption("aceh-besar")
+    .selectOption("kota")
   await app.getByRole("button", { name: "Motor", exact: true }).click()
   await click("Terapkan Filter")
   await app.getByText("1 kendaraan", { exact: true }).waitFor()
@@ -149,7 +160,7 @@ try {
   await app.getByRole("alert").filter({ hasText: "alamat tujuan" }).waitFor()
   await app
     .getByLabel(/Alamat tujuan pengantaran/)
-    .fill("Alamat Antar Demo, Banda Aceh")
+    .fill("Alamat Antar Demo, Cabang Pusat")
   await click("Lanjutkan")
   assert.equal(
     await app.getByLabel(/Nama lengkap/).inputValue(),
@@ -176,7 +187,7 @@ try {
   assert.ok(delivery.accountId)
   assert.ok(delivery.deliveryAddress)
   assert.ok(delivery.ktp)
-  assert.ok(delivery.message.startsWith("*꧁ID RENTAL MOTOR꧂*"))
+  assert.ok(delivery.message.startsWith("*RENTAL KENDARAAN*"))
   assert.ok(delivery.message.includes(delivery.deliveryAddress))
   await nav.getByRole("button", { name: "Profil", exact: true }).click()
   await app.getByRole("button", { name: /Riwayat pemesanan/ }).click()
@@ -213,11 +224,6 @@ try {
   await app.getByLabel(/Nama penanggung jawab/).fill("Penanggung Jawab Demo")
   await app.getByLabel(/No. HP \/ WhatsApp utama/).fill("081200000000")
   await app.getByRole("checkbox").check()
-  await click("Lanjutkan")
-  await app
-    .getByRole("alert")
-    .filter({ hasText: /nama instansi/ })
-    .waitFor()
   await app.getByLabel(/Nama instansi/).fill("Instansi Rental Demo")
   await save()
   stored = await data()
@@ -233,6 +239,7 @@ try {
   await page
     .getByRole("link", { name: "Formulir Penyewa", exact: true })
     .click()
+  await page.waitForURL(/\/admin\?tab=submissions$/)
   await page
     .getByRole("row")
     .filter({ hasText: "Tamu Ambil Sendiri" })
@@ -305,7 +312,7 @@ try {
   }
   assert.deepEqual(errors, [])
   console.log(
-    "PASS: rental home/search, URL filters/refresh, availability, details, short pickup, required delivery/upload, account prefill/history isolation, institutional car terms/consultation, dashboard and reservation conflicts, and 320–1440px layouts."
+    "PASS: rental home/search, URL filters/refresh, availability, details, short pickup, required delivery/upload, account prefill/history isolation, general car terms/consultation, dashboard and reservation conflicts, and 320–1440px layouts."
   )
 } finally {
   await browser.close()

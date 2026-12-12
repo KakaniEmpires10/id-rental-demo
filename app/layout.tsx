@@ -9,10 +9,10 @@ const geist = Geist({
   display: "swap",
 })
 export const metadata: Metadata = {
-  title: "ID Rental — Sewa Motor Banda Aceh, Aceh Besar & Sabang",
+  title: "Rental Kendaraan — Prototype Sewa Motor & Mobil",
   description:
-    "Temukan motor untuk perjalanan Anda bersama ID Rental. Pilih lokasi dan jadwal, lalu konfirmasikan melalui WhatsApp. Prototype presentasi.",
-  icons: { icon: "/images/id-rental-logo.jpg" },
+    "Prototype rental motor dan mobil dengan pencarian kendaraan, simulasi aplikasi mobile, serta dashboard pengelolaan.",
+  icons: { icon: "/images/rental-logo.svg" },
 }
 export default function RootLayout({
   children,

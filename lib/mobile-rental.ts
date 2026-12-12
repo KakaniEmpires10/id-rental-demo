@@ -37,11 +37,11 @@ export const DEMO_CARS: MobileVehicle[] = [
     category: "MPV",
     transmission: "Automatic",
     specification: "7 kursi · unit ilustrasi",
-    branchId: "banda-aceh",
+    branchId: "pusat",
     price: 0,
     photo: "/images/veloz.png",
     description:
-      "Pilihan kendaraan untuk perjalanan operasional instansi. Model yang ditampilkan merupakan contoh; unit dan ketersediaan aktual dikonfirmasi admin.",
+      "Pilihan mobil untuk perjalanan pribadi maupun operasional. Model yang ditampilkan merupakan contoh; unit dan ketersediaan aktual dikonfirmasi admin.",
   },
   {
     id: "car-2",
@@ -51,25 +51,25 @@ export const DEMO_CARS: MobileVehicle[] = [
     category: "MPV",
     transmission: "Automatic",
     specification: "7 kursi · unit ilustrasi",
-    branchId: "aceh-besar",
+    branchId: "kota",
     price: 0,
     photo: "/images/veloz.png",
     description:
-      "Contoh pilihan mobil untuk kebutuhan instansi di Aceh Besar. Hubungi admin untuk membahas unit, wilayah penggunaan, dan ketentuan.",
+      "Contoh pilihan mobil di Cabang Kota. Hubungi admin untuk membahas unit, rencana perjalanan, dan ketentuan sewa.",
   },
 ]
 export const CAR_TERMS = [
   [
-    "Untuk kebutuhan instansi",
-    "Pengajuan sewa mobil dilakukan atas nama instansi atau perusahaan, bukan pemesanan pribadi.",
+    "Sesuaikan dengan perjalanan",
+    "Sampaikan jadwal, lokasi, dan rencana penggunaan, baik untuk perjalanan pribadi maupun kebutuhan perusahaan.",
   ],
   [
     "Ada penanggung jawab",
-    "Cantumkan nama instansi, kontak penanggung jawab, dan rencana penggunaan agar admin dapat membantu.",
+    "Cantumkan nama dan kontak pemesan agar admin dapat membantu menyiapkan kebutuhan sewa Anda.",
   ],
   [
     "Konfirmasi sebelum perjalanan",
-    "Ketersediaan, biaya, pengambilan atau pengantaran, dan dokumen instansi dibahas dengan admin terlebih dahulu.",
+    "Ketersediaan, biaya, pengambilan atau pengantaran, serta dokumen yang diperlukan dibahas dengan admin terlebih dahulu.",
   ],
 ]
 export function mobileVehicles(data: DemoData): MobileVehicle[] {
@@ -132,9 +132,7 @@ export function filterMobileVehicles(data: DemoData, filters: MobileFilters) {
     )
 }
 export function pickupMap(data: DemoData, branchId: string) {
-  const url =
-    data.branches.find((b) => b.id === branchId)?.mapUrl ||
-    (branchId === "banda-aceh" ? "https://g.co/kgs/8WGhZwH" : "")
+  const url = data.branches.find((b) => b.id === branchId)?.mapUrl || ""
   return /^https?:\/\//.test(url) ? url : ""
 }
 export interface MobileAccount {

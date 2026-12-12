@@ -117,9 +117,9 @@ export function MobileBooking({
       profession: "Karyawan",
       company: "Instansi Demo",
       ktpAddress: "Alamat KTP contoh",
-      currentAddress: "Alamat tinggal contoh, Banda Aceh",
+      currentAddress: "Alamat tinggal contoh, Cabang Pusat",
       purpose: "Kebutuhan operasional (demo)",
-      deliveryAddress: "Alamat tujuan demo, Banda Aceh",
+      deliveryAddress: "Alamat tujuan demo, Cabang Pusat",
       ktp: complete ? exampleDocument("KTP") : null,
       sim: complete ? exampleDocument("SIM") : null,
       acceptedTerms: true,
@@ -256,9 +256,7 @@ export function MobileBooking({
                   />
                 </AppField>
                 <p className="app-hint">
-                  {vehicle.kind === "motor"
-                    ? `Tarif antar contoh sesuai informasi ID Rental: ${rupiah(PICKUP_OPTIONS.find((o) => o.value === form.delivery)?.fee || 0)}. `
-                    : "Tarif dan jangkauan antar mobil dibahas dengan admin. "}
+                  Tarif dan jangkauan antar/jemput dibahas dengan admin.{" "}
                   Pengantaran dilakukan setelah admin mengonfirmasi permintaan.
                 </p>
               </>
@@ -346,7 +344,7 @@ export function MobileBooking({
               />
             </AppField>
             {(complete || vehicle.kind === "car") && (
-              <AppField label="Nama instansi" required={vehicle.kind === "car"}>
+              <AppField label="Nama instansi (opsional)">
                 <input
                   value={form.company}
                   onChange={(e) => setField("company", e.target.value)}
@@ -493,7 +491,7 @@ export function MobileBooking({
             {!delivery && <LocationCard data={data} branchId={form.branchId} />}
             <div className="app-info-banner">
               {vehicle.kind === "car"
-                ? "Pengajuan mobil diteruskan sebagai konsultasi instansi."
+                ? "Pengajuan mobil diteruskan sebagai konsultasi sewa mobil."
                 : "Admin akan menerima pemberitahuan pemesanan Anda."}{" "}
               Jadwal belum terblokir sampai admin membuat reservasi.
             </div>

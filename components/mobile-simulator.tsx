@@ -210,8 +210,8 @@ function SearchPanel({
       )}
       {filters.kind === "car" && (
         <p className="app-hint">
-          Mobil untuk kebutuhan instansi. Persyaratan ditampilkan sebelum detail
-          kendaraan.
+          Mobil untuk kebutuhan perjalanan. Persyaratan ditampilkan sebelum
+          detail kendaraan.
         </p>
       )}
       {error && (
@@ -245,7 +245,7 @@ function VehicleCard({
       aria-label={`Lihat detail ${vehicle.name}`}
     >
       <div className="app-vehicle-image">
-        <span>{vehicle.kind === "motor" ? "MOTOR" : "INSTANSI"}</span>
+        <span>{vehicle.kind === "motor" ? "MOTOR" : "MOBIL"}</span>
         <Image
           src={vehicle.photo}
           alt={vehicle.name}
@@ -417,7 +417,7 @@ export function MobileSimulator() {
             </h1>
             <p>
               Jelajahi kendaraan, tentukan jadwal, dan pilih cara pengambilan.
-              Satu alur dari aplikasi ke admin ID Rental.
+              Satu alur dari aplikasi ke admin Rental Kendaraan.
             </p>
             <div className="simulator-flow">
               {[
@@ -489,15 +489,15 @@ export function MobileSimulator() {
                 <div className="app-topbar">
                   <div className="app-logo">
                     <Image
-                      src={data.cms.logo || "/images/id-rental-logo.jpg"}
+                      src={data.cms.logo || "/images/rental-logo.svg"}
                       width={35}
                       height={35}
-                      alt="Logo ID Rental"
+                      alt="Logo Rental Kendaraan"
                       unoptimized
                     />
                   </div>
                   <div>
-                    <strong>ID Rental</strong>
+                    <strong>Rental Kendaraan</strong>
                     <span>Teman perjalanan Anda</span>
                   </div>
                   <span className="app-demo-badge">DEMO</span>
@@ -511,7 +511,9 @@ export function MobileSimulator() {
                         <div className="app-home">
                           <div className="app-rental-hero">
                             <div>
-                              <span>JELAJAHI ACEH BERSAMA ID RENTAL</span>
+                              <span>
+                                JELAJAHI PERJALANAN BERSAMA RENTAL KENDARAAN
+                              </span>
                               <h2>
                                 Sewa mudah.
                                 <br />
@@ -567,7 +569,7 @@ export function MobileSimulator() {
                               <>
                                 <div className="app-heading section-gap">
                                   <div>
-                                    <h3>Mobil untuk instansi</h3>
+                                    <h3>Pilihan mobil</h3>
                                     <p>
                                       Kebutuhan operasional, konsultasikan dulu.
                                     </p>
@@ -729,8 +731,8 @@ export function MobileSimulator() {
                           )}
                           <p className="app-hint section-gap">
                             Ketersediaan motor mengikuti inventori dan jadwal
-                            simulasi. Mobil diteruskan sebagai konsultasi
-                            instansi.
+                            simulasi. Mobil diteruskan sebagai konsultasi sewa
+                            mobil.
                           </p>
                         </div>
                       )}
@@ -751,7 +753,7 @@ export function MobileSimulator() {
                             <h2>
                               Mobil untuk
                               <br />
-                              kebutuhan instansi.
+                              kebutuhan perjalanan.
                             </h2>
                             <p>
                               Mari pastikan layanan ini sesuai dengan kebutuhan
@@ -771,7 +773,7 @@ export function MobileSimulator() {
                           </div>
                           <p className="app-info-banner">
                             Persyaratan di atas merupakan rancangan alur demo.
-                            Ketentuan final ditetapkan bersama ID Rental.
+                            Ketentuan final ditetapkan bersama Rental Kendaraan.
                           </p>
                           <button
                             className="app-btn primary"
@@ -798,7 +800,7 @@ export function MobileSimulator() {
                             </button>
                             <span className="app-detail-type">
                               {selected.kind === "car"
-                                ? "MOBIL INSTANSI"
+                                ? "MOBIL RENTAL"
                                 : "MOTOR RENTAL"}
                             </span>
                             <Image
@@ -875,7 +877,7 @@ export function MobileSimulator() {
                                 <small>
                                   {selected.price > 0
                                     ? "Tarif harian contoh"
-                                    : "Layanan instansi"}
+                                    : "Layanan mobil"}
                                 </small>
                                 <strong>
                                   {selected.price > 0
@@ -928,7 +930,9 @@ export function MobileSimulator() {
                           <div className="app-form-content">
                             <div className="app-page-title">
                               <h2>Pahami persyaratan dulu</h2>
-                              <p>Layanan mobil diajukan melalui instansi.</p>
+                              <p>
+                                Ketersediaan mobil dikonfirmasi melalui admin.
+                              </p>
                             </div>
                             <button
                               className="app-btn primary"

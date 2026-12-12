@@ -21,8 +21,8 @@ import {
 } from "@/lib/rental"
 import { profileDetails, type MobileAccount } from "@/lib/mobile-rental"
 
-const ACCOUNT_KEY = "id-rental-mobile-accounts-v1"
-const SESSION_KEY = "id-rental-mobile-account"
+const ACCOUNT_KEY = "vehicle-rental-mobile-accounts-v1"
+const SESSION_KEY = "vehicle-rental-mobile-account"
 export function useMobileAccount() {
   const [accounts, setAccounts] = useState<MobileAccount[]>([])
   const [active, setActive] = useState("")
@@ -131,7 +131,7 @@ export function MobileProfile({
           Profil
         </button>
         <div className="app-form-heading">
-          <span>AKUN ID RENTAL</span>
+          <span>AKUN RENTAL KENDARAAN</span>
           <h2>{register ? "Buat akun" : "Selamat datang kembali"}</h2>
           <p>
             Akun memudahkan pengisian data berikutnya dan menyimpan riwayat
@@ -329,7 +329,7 @@ export function MobileProfile({
           <IconUser size={30} />
         </span>
         <div>
-          <small>{account ? "AKUN ID RENTAL" : "SELAMAT DATANG"}</small>
+          <small>{account ? "AKUN RENTAL KENDARAAN" : "SELAMAT DATANG"}</small>
           <h2>{account?.details.name || "Halo, Teman Perjalanan"}</h2>
           <p>{account?.email || "Jelajahi dan pesan sebagai tamu."}</p>
         </div>
@@ -404,7 +404,7 @@ export function MobileProfile({
         <details>
           <summary>
             <IconBrandWhatsapp size={20} />
-            <span>Hubungi ID Rental</span>
+            <span>Hubungi Rental Kendaraan</span>
             <IconChevronRight size={17} />
           </summary>
           <div className="app-profile-detail">
@@ -415,7 +415,7 @@ export function MobileProfile({
             {wa ? (
               <a
                 className="app-btn primary"
-                href={`https://wa.me/${wa}?text=${encodeURIComponent("Halo, Admin ID Rental. Saya ingin bertanya mengenai layanan rental kendaraan.")}`}
+                href={`https://wa.me/${wa}?text=${encodeURIComponent("Halo, Admin Rental Kendaraan. Saya ingin bertanya mengenai layanan rental kendaraan.")}`}
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -429,7 +429,7 @@ export function MobileProfile({
         <details>
           <summary>
             <IconInfoCircle size={20} />
-            <span>Tentang ID Rental</span>
+            <span>Tentang Rental Kendaraan</span>
             <IconChevronRight size={17} />
           </summary>
           <div className="app-profile-detail">
@@ -468,7 +468,9 @@ export function MobileProfile({
           </button>
         )}
       </div>
-      <p className="app-profile-version">ID Rental · Preview aplikasi 1.0</p>
+      <p className="app-profile-version">
+        Rental Kendaraan · Preview aplikasi 1.0
+      </p>
     </div>
   )
 }

@@ -20,7 +20,6 @@ import {
   type TenantSubmission,
 } from "@/lib/rental"
 import { saveEntity } from "@/lib/demo-actions"
-import { PICKUP_OPTIONS } from "@/lib/tenant-form"
 
 function DetailRows({ rows }: { rows: [string, ReactNode][] }) {
   return (
@@ -312,15 +311,9 @@ export function IncomingForms({
                   ],
                   [
                     "Antar / jemput",
-                    submission.vehicleKind === "car"
-                      ? "Dikonfirmasi admin"
-                      : submission.delivery === "Ambil di lokasi"
-                        ? "Ambil di lokasi"
-                        : rupiah(
-                            PICKUP_OPTIONS.find(
-                              (o) => o.value === submission.delivery
-                            )?.fee || 0
-                          ),
+                    submission.delivery === "Ambil di lokasi"
+                      ? "Ambil di lokasi"
+                      : "Dikonfirmasi admin",
                   ],
                   ["BBM / lain-lain", "Dikonfirmasi saat serah-terima"],
                   ["Panjar / total final", "Diisi dan dikonfirmasi oleh admin"],
@@ -394,8 +387,8 @@ export function IncomingForms({
             submission.vehicleKind === "car" && (
               <div className="submission-followup">
                 <p>
-                  Pengajuan mobil melalui instansi. Ketersediaan dan ketentuan
-                  dibahas melalui konsultasi admin.
+                  Pengajuan konsultasi mobil. Ketersediaan dan ketentuan dibahas
+                  melalui konsultasi admin.
                 </p>
                 <button
                   className="btn btn-primary btn-small"
