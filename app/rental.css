@@ -1808,12 +1808,28 @@ label small {
   padding: 27px 16px 15px;
   z-index: 40;
   overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #527b65 #173d34;
+}
+.admin-sidebar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.admin-sidebar::-webkit-scrollbar-track {
+  background: #173d34;
+}
+.admin-sidebar::-webkit-scrollbar-thumb {
+  background: #527b65;
+  border-radius: 6px;
+}
+.admin-sidebar::-webkit-scrollbar-thumb:hover {
+  background: #749680;
 }
 .sidebar-brand {
   padding-inline: 9px;
 }
 .sidebar-brand .brand {
-  font-size: 22px;
+  font-size: 13px;
   gap: 10px;
 }
 .sidebar-brand .logo-box {
